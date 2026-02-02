@@ -37,10 +37,6 @@ app.put('/api/items/:id/toggle', async (req, res) => {
   res.json(item);
 });
 
-app.delete('/api/items/:id', async (req, res) => {
-    await ActionItem.findByIdAndDelete(req.params.id);
-    res.json({ message: 'Deleted' });
-});
 
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
