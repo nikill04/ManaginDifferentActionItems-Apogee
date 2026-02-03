@@ -19,7 +19,7 @@ const priorityColors = {
   LOW: 'bg-green-100 text-green-800'
 };
 
-const ActionItemCard = ({ item, onToggle}) => {
+const ActionItemCard = ({ item, onToggle, onDelete }) => {
   return (
     <div className="border p-4 mb-2 rounded shadow-sm bg-white flex justify-between items-center">
       <div>
@@ -48,6 +48,12 @@ const ActionItemCard = ({ item, onToggle}) => {
           {item.isCompleted ? 'Undo' : 'Done'}
         </button>
         
+        <button 
+          onClick={() => onDelete(item._id)}
+          className="bg-red-100 text-red-600 px-3 py-1 rounded text-sm hover:bg-red-200"
+        >
+          Delete
+        </button>
       </div>
     </div>
   );
